@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Student Query Classifier</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <nav>
+        <h2>🎓 Student Support AI</h2>
+    </nav>
+
+    <main class="container">
+        <h1>AI Student Query Classifier</h1>
+        <p>Ask your question. Let AI find the right support category.</p>
+
+        <form id="queryForm">
+            <textarea id="question"
+                placeholder="Enter your student question here..."
+                required></textarea>
+
+            <button type="submit">Predict Category</button>
+        </form>
+
+        <div id="result" class="result">
+            Your prediction will appear here.
+        </div>
+    </main>
+
+    <script>
+        document.getElementById("queryForm").addEventListener("submit", async function(e) {
+            e.preventDefault();
+
+            const question = document.getElementById("question").value;
+            const result = document.getElementById("result");
+
+            result.innerText = "Analyzing your question...";
+
+            try {
+                const response = await fetch("/predict", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({question: question})
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    result.innerText = data.error || "Something went wrong.";
+                    return;
+                }
+
+                result.innerText = "Predicted Category: " + data.predicted_category;
+
+            } catch (error) {
+                result.innerText = "Unable to connect to the server.";
+            }
+        });
+    </script>
+
+</body>
+</html>
