@@ -1,0 +1,63 @@
+SWYNEX TASK 3 – MODEL EVALUATION
+
+Project: AI-Based Student Query Classification System
+
+TEST CASE 1:
+Input: I need my semester examination hall ticket.
+Expected: Examinations
+Actual: Examinations
+Confidence: 46%
+Status: Passed
+
+TEST CASE 2:
+Input: What is the weather like today?
+Expected: Needs Clarification
+Actual: Needs Clarification
+Confidence: 38.09%
+Status: Passed
+
+TEST CASE 3:
+Input: Empty question
+Expected: Validation error
+Actual: Please fill the space
+Status: Passed
+
+TEST CASE 4:
+Input: Question exceeding 300 characters
+Expected: Length validation error
+Actual: Question is too long
+Status: Passed
+
+CONCLUSION:
+The prototype supports student query classification,
+confidence-based clarification, and basic input validation.
+Further training data is needed to improve prediction accuracy.
+FAILURE CASES:
+
+CASE 1: Unrelated Question
+Input: What is the weather like today?
+Issue: The question does not belong to the trained student support categories.
+Result: Needs Clarification.
+Observation: The confidence-based system avoids forcing an uncertain prediction.
+
+CASE 2: Ambiguous Question
+Input: I need help.
+Actual: Needs Clarification
+Confidence: 28.15%
+Status: Passed
+CASE 3: Very Long Input
+Input: A question exceeding 300 characters.
+Issue: Input exceeds the allowed length.
+Result: Question is too long.
+Observation: Input validation prevents excessively long requests.
+
+CASE 4: Empty Input
+Input: Empty question.
+Issue: No question was provided.
+Result: Browser validation message.
+Observation: Empty submissions are prevented.
+CASE 5: Unrelated Question
+Input: What is the weather like today?
+Actual: Needs Clarification
+Confidence: 38.09%
+Status: Passed
