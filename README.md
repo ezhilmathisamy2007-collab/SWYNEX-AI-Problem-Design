@@ -1,24 +1,56 @@
 
 # AI-Based Student Query Classification System
 
-**SWYNEX Technologies – Internship Task 1: AI Problem Design**
+**SWYNEX Technologies – Final AI Application | Internship Task 4**
 
-## 1. Problem Statement
+## 1. Project Overview
 
-Educational institutions receive many student queries related to academics, attendance, examinations, fees, and technical support. Manually sorting these queries can take time and may cause delays.
+The AI-Based Student Query Classification System is a beginner-friendly AI application designed to automatically classify student queries into predefined categories.
 
-The proposed solution is an AI-based text classification system that identifies the category of each student query and helps direct it to the appropriate support team.
+Educational institutions receive many student questions related to academics, attendance, examinations, fees, and technical support. Manually sorting these queries can take time and may delay responses.
 
-## 2. Intended Users
+This application uses Natural Language Processing (NLP) and Machine Learning to identify the category of a student query and help direct it to the appropriate support team.
+
+## 2. Problem Statement
+
+Educational institutions often handle a large number of student queries. Manually organising these queries can increase administrative workload.
+
+The proposed solution is an AI-based text classification system that automatically identifies the category of each query.
+
+## 3. Intended Users
 
 - College students submitting queries.
 - College administrative staff.
 - Academic support teams.
 - Technical support teams.
 
-## 3. Proposed AI Solution
+## 4. AI Method and Technologies
 
-The proposed system will use Natural Language Processing (NLP) and text classification to analyse student queries and assign them to one of five predefined categories:
+The application uses a Machine Learning text classification approach.
+
+**Technologies Used:**
+
+- Python – Main programming language.
+- Flask – Web application framework.
+- Scikit-learn – Machine Learning library.
+- TF-IDF Vectorizer – Converts text into numerical features.
+- Logistic Regression – Classification algorithm.
+- HTML – Webpage structure.
+- CSS – User interface styling.
+
+### Working Method
+
+1. The user enters a student-related question.
+2. The application receives the question through the Flask backend.
+3. TF-IDF converts the text into numerical features.
+4. The Logistic Regression model predicts the query category.
+5. The application calculates a confidence score.
+6. If confidence is below 40%, the application displays "Needs Clarification".
+7. Otherwise, it displays the predicted category and confidence percentage.
+
+## 5. Supported Categories
+
+The system classifies queries into five predefined categories:
 
 1. Academics
 2. Attendance
@@ -28,59 +60,130 @@ The proposed system will use Natural Language Processing (NLP) and text classifi
 
 **Example:**
 
-Input: "I cannot access my online examination portal."
+Input: "When is my semester examination?"
 
-Expected category: Technical Support
+Predicted Category: Examinations
 
-## 4. Data Source
+The application also supports uncertain-query handling.
 
-The proposed dataset will contain sample student queries with manually assigned category labels.
+Example:
 
-Initially, a small dataset of fictional student queries will be created. No real student names, contact details, or private college records will be used.
+Input: "I need help."
 
-## 5. Constraints and Limitations
+Expected behaviour: Needs Clarification.
 
-- The initial dataset may be small.
-- Queries may contain spelling mistakes.
-- Some queries may be unclear or belong to multiple categories.
-- The system will only recognise predefined categories.
-- Human support may be required for complex queries.
-- Classification performance may improve with more labelled data.
+## 6. Dataset
 
-## 6. Evaluation Approach
+The model is trained using a small manually labelled dataset containing 16 fictional student queries.
 
-The proposed system will be evaluated using a separate set of labelled test queries.
+The dataset covers five predefined categories.
 
-The evaluation will consider:
+No real student names, contact details, or private college records are used in the training examples.
 
-- **Accuracy:** Percentage of correctly classified queries.
-- **Precision:** How many predictions for a category are correct.
-- **Recall:** How many queries belonging to a category are identified correctly.
-- **F1-score:** Combined measure of precision and recall.
-- **Confusion Matrix:** Shows which categories are incorrectly confused.
+## 7. Intelligent Features
 
-## 7. Success Criteria
+- AI-based student query classification.
+- Confidence score generation.
+- Confidence-based clarification for uncertain queries.
+- Empty input validation.
+- Maximum input length validation of 300 characters.
+- Invalid request handling.
+- Exception handling with a user-friendly error message.
+- Simple web-based interface.
 
-The initial target is to achieve at least 80% classification accuracy on a suitable labelled test dataset.
+## 8. Evaluation and Testing
 
-The system should also:
+The prototype was tested using normal, ambiguous, unrelated, empty, and excessively long inputs.
 
-- Identify the five predefined categories.
-- Handle common student questions.
-- Protect personal information.
-- Allow unclear queries to be reviewed by a human.
+Examples of testing:
 
-**Note:** The 80% figure is a proposed target, not an actual measured result.
+| Test Input | Expected Behaviour |
+|---|---|
+| When is my semester examination? | Examinations |
+| I need help. | Needs Clarification |
+| What is the weather like today? | Needs Clarification |
+| Empty input | Validation message |
+| Question exceeding 300 characters | Length validation error |
 
-## 8. Expected Outcome
+The evaluation examples and observed failure cases are documented in `task3_evaluation.txt`.
 
-The proposed system aims to reduce manual effort in organising student queries, improve query routing, and help support teams respond more efficiently.
+**Note:** The model uses a small dataset. Test results from this prototype should not be treated as proof of production-level accuracy.
 
-## 9. Conclusion
+## 9. Limitations
 
-This project demonstrates how Artificial Intelligence and Natural Language Processing can be applied to a practical educational problem. The design defines the intended users, data source, constraints, evaluation methods, and success criteria for a future implementation.
+- The initial training dataset is small.
+- The model may not understand complex or context-dependent questions.
+- Spelling mistakes and unusual sentence structures may affect predictions.
+- The application supports only five predefined categories.
+- Some queries may receive incorrect classifications.
+- The confidence score is a model estimate and is not a guarantee of prediction accuracy.
+- The model requires additional labelled data and evaluation before real-world deployment.
+- Human support may be required for unclear or complex queries.
+
+## 10. Ethical Considerations
+
+Responsible AI practices are important when developing student support applications.
+
+- **Privacy:** Use fictional or anonymised data and avoid collecting unnecessary personal information.
+- **Fairness:** Evaluate the model with diverse examples to identify possible classification bias.
+- **Transparency:** Inform users that predictions are generated by an AI model.
+- **Human Oversight:** Uncertain or complex queries should be reviewed by a human support team.
+- **Responsible Use:** AI predictions should assist support staff, not replace important human decisions.
+- **Data Security:** Protect any information submitted through the application.
+
+## 11. How to Run the Application
+
+### Prerequisites
+
+- Python installed.
+- Visual Studio Code or another Python editor.
+- Internet connection for installing the required libraries.
+
+### Installation
+
+Open the project folder in the terminal.
+
+Install the dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run the Application
+
+Execute:
+
+```bash
+python app.py
+```
+
+Open the following address in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+Enter a student query and click the classification button to view the result.
+
+## 12. Future Improvements
+
+- Expand the training dataset with more diverse student queries.
+- Improve classification performance through further evaluation.
+- Support additional student query categories.
+- Explore multilingual query support.
+- Integrate a database for storing queries securely.
+- Add a human support review mechanism.
+
+## 13. Conclusion
+
+The AI-Based Student Query Classification System demonstrates how Artificial Intelligence, Natural Language Processing, and Machine Learning can be applied to a practical educational problem.
+
+The application combines text classification, confidence-based clarification, input validation, and error handling in a simple web interface.
+
+This project provided practical experience in developing and evaluating a beginner-friendly AI application while understanding its limitations and ethical responsibilities.
 
 ---
 
 **Prepared for:** SWYNEX Technologies  
-**Task:** AI Problem Design
+**Internship Task:** Task 4 – Final AI Application  
+**Project:** AI-Based Student Query Classification System
