@@ -54,7 +54,10 @@
                     return;
                 }
 
-                result.innerText = "Predicted Category: " + data.predicted_category;
+                result.innerHTML =
+    "<strong>Predicted Category:</strong> " + data.predicted_category +
+    "<br><strong>Confidence:</strong> " + data.confidence + "%" +
+    "<br><strong>Message:</strong> " + data.message;
 
             } catch (error) {
                 result.innerText = "Unable to connect to the server.";
