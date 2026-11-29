@@ -46,15 +46,50 @@ def home():
     return render_template("index.html")
 
 
+
 @app.route("/predict", methods=["POST"])
 def predict():
-    data = request.get_json()
+    try:
+        data = request.get_json(silent=True)
 
-    if not data or not data.get("question", "").strip():
-        return jsonify({"error": "Please enter a question"}), 400
+        if not isinstance(data, dict):
+            return jsonify({"error": "Invalid request format"}), 400
 
-    question = data["question"].strip()
-    prediction = model.predict([question])[0]
+        question = data.get("question", "")
+
+        if not isinstance(question, str) or not question.strip():
+            return jsonify({"error": "Please enter a valid question"}), 400
+
+        question = question.strip()
+
+        if len(question) > 300:
+            return jsonify({"error": "Question is too long. Maximum 300 characters."}), 400
+
+        probabilities = model.predict_proba([question])[0]
+        prediction_index = probabilities.argmax()
+
+        prediction = model.classes_[prediction_index]
+        confidence = float(probabilities[prediction_index])
+
+        if confidence < 0.40:
+            return jsonify({
+                "question": question,
+                "predicted_category": "Needs Clarification",
+                "confidence": round(confidence * 100, 2),
+                "message": "Please provide more details about your question."
+            })
+
+        return jsonify({
+            "question": question,
+            "predicted_category": prediction,
+            "confidence": round(confidence * 100, 2),
+            "message": "Query classified successfully."
+        })
+
+    except Exception:
+        app.logger.exception("Prediction error")
+        return jsonify({"error": "Something went wrong. Please try again."}), 500
+
 
     return jsonify({
         "question": question,
